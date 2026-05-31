@@ -1,4 +1,3 @@
-abstract class AppRoutes
-{
-    static const main = "/";
+abstract class AppRoutes {
+  static const main = "/";
 }

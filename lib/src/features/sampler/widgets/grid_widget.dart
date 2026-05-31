@@ -7,37 +7,52 @@ class GridWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.only(top: 30),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              TileWidget(position: TilePosition.topLeft,),
-              TileWidget(position: TilePosition.topCenter,),
-              TileWidget(position: TilePosition.topRight,),
-            ],
-          ),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              TileWidget(position: TilePosition.middleLeft,),
-              TileWidget(position: TilePosition.middleCenter,),
-              TileWidget(position: TilePosition.middleRight,),
-            ],
-          ),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              TileWidget(position: TilePosition.bottomLeft,),
-              TileWidget(position: TilePosition.bottomCenter,),
-              TileWidget(position: TilePosition.bottomRight,),
-            ],
-          ),
-        ],
-      ),
+    return Column(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            TileWidget(
+              position: TilePosition.topLeft,
+            ),
+            TileWidget(
+              position: TilePosition.topCenter,
+            ),
+            TileWidget(
+              position: TilePosition.topRight,
+            ),
+          ],
+        ),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            TileWidget(
+              position: TilePosition.middleLeft,
+            ),
+            TileWidget(
+              position: TilePosition.middleCenter,
+            ),
+            TileWidget(
+              position: TilePosition.middleRight,
+            ),
+          ],
+        ),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            TileWidget(
+              position: TilePosition.bottomLeft,
+            ),
+            TileWidget(
+              position: TilePosition.bottomCenter,
+            ),
+            TileWidget(
+              position: TilePosition.bottomRight,
+            ),
+          ],
+        ),
+      ],
     );
   }
 }

@@ -11,7 +11,7 @@ class NullSampler extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       routes: {
         AppRoutes.main: (_) => MainView(),
-    },
+      },
     );
   }
 }

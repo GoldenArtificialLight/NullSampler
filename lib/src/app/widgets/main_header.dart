@@ -1,12 +1,10 @@
 import 'package:flutter/material.dart';
 
-class MainHeader extends StatefulWidget
-{
+class MainHeader extends StatefulWidget {
   final double height;
   const MainHeader({super.key, required this.height});
-  
-  void titleEasterEgg(BuildContext context)
-  {
+
+  void titleEasterEgg(BuildContext context) {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text("Easter Egg!"),
@@ -40,14 +38,14 @@ class _MainHeaderState extends State<MainHeader> {
           TextButton(
             onPressed: () => widget.titleEasterEgg(context),
             child: Text(
-              "Null Sampler",
+              "NULL SAMPLER",
               style: TextStyle(
                 fontFamily: "Arial",
                 fontSize: 40,
-                fontWeight: FontWeight.w600
-              )
+                fontWeight: FontWeight.w600,
+              ),
             ),
-          )
+          ),
         ],
       ),
     );

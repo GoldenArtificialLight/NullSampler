@@ -16,13 +16,12 @@ class _TileWidgetState extends State<TileWidget> {
   Color color = Color.fromARGB(100, 255, 16, 240);
   SampleModel? sample;
 
-  void playSound()
-  {
+  void playSound() {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text("Deu certo: ${widget.position}"),
         duration: Duration(seconds: 1),
-      )
+      ),
     );
   }
 
@@ -34,21 +33,23 @@ class _TileWidgetState extends State<TileWidget> {
         height: widget.size,
         width: widget.size,
         decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(15),
-            color: color
+          borderRadius: BorderRadius.circular(15),
+          color: color,
         ),
         child: InkWell(
-            onTap: sample != null ? playSound : null,
-            onLongPress: () {
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(
-                  content: Text("Deeeeeeeeeeeeu ceeeeeeeeeeeeeerto: ${widget.position}"),
-                  duration: Duration(seconds: 1),
-                )
-              );
-            }
+          onTap: sample != null ? playSound : null,
+          onLongPress: () {
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(
+                content: Text(
+                  "Deeeeeeeeeeeeu ceeeeeeeeeeeeeerto: ${widget.position}",
+                ),
+                duration: Duration(seconds: 1),
+              ),
+            );
+          },
         ),
-      )
+      ),
     );
   }
 }
