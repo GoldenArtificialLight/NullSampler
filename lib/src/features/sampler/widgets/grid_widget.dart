@@ -6,30 +6,37 @@ class GridWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      children: [
-        Row(
-          children: [
-            TileWidget(),
-            TileWidget(),
-            TileWidget(),
-          ],
-        ),
-        Row(
-          children: [
-            TileWidget(),
-            TileWidget(),
-            TileWidget(),
-          ],
-        ),
-        Row(
-          children: [
-            TileWidget(),
-            TileWidget(),
-            TileWidget(),
-          ],
-        ),
-      ],
+    return Padding(
+      padding: const EdgeInsets.only(top: 30),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              TileWidget(),
+              TileWidget(),
+              TileWidget(),
+            ],
+          ),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              TileWidget(),
+              TileWidget(),
+              TileWidget(),
+            ],
+          ),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              TileWidget(),
+              TileWidget(),
+              TileWidget(),
+            ],
+          ),
+        ],
+      ),
     );
   }
 }

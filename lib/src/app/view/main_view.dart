@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:nullsampler/src/app/widgets/main_header.dart';
 import 'package:nullsampler/src/features/sampler/widgets/grid_widget.dart';
 
 class MainView extends StatelessWidget {
@@ -7,20 +8,35 @@ class MainView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text("Null Sampler")),
-      body: Container(
-        alignment: Alignment.center,
-        child: Padding(
-          padding: const EdgeInsets.all(8.0),
+      body: SafeArea(
+        child: Container(
+          alignment: Alignment.center,
           child: Column(
             children: [
+              MainHeader(height: 140.0),
               Row(
+                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 children: [
-                  Text("Em construção", style: TextStyle(fontStyle: FontStyle.italic)),
+                  Padding(
+                    padding: const EdgeInsets.all(30.0),
+                    child: Text("Em construção", style: TextStyle(fontStyle: FontStyle.italic)),
+                  ),
                 ],
               ),
-              SizedBox(height: 100, child: Text("Pressione as telhas!")),
-              GridWidget(),
+              Padding(
+                padding: const EdgeInsets.all(8.0),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                  children: [
+                    // TODO: Sequencer
+                    Container(
+                      decoration: BoxDecoration(color: Color.fromARGB(50, 255, 255, 0)),
+                      child: SizedBox(height: 180, width: 1080, child: Center(child: Text("Pressione as telhas!")))
+                    ),
+                    GridWidget(),
+                  ],
+                ),
+              ),
             ],
           ),
         ),
