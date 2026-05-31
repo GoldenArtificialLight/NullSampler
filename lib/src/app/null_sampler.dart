@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:nullsampler/src/app/routes/app_routes.dart';
 import 'package:nullsampler/src/app/view/main_view.dart';
 
 class NullSampler extends StatelessWidget {
@@ -8,7 +9,9 @@ class NullSampler extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      routes: {"/": (_) => MainView()},
+      routes: {
+        AppRoutes.main: (_) => MainView(),
+    },
     );
   }
 }
