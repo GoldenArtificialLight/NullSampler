@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:nullsampler/src/core/enums.dart';
 import 'package:nullsampler/src/features/sampler/widgets/tile_widget.dart';
 
 class GridWidget extends StatelessWidget {
@@ -14,25 +15,25 @@ class GridWidget extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              TileWidget(),
-              TileWidget(),
-              TileWidget(),
+              TileWidget(position: TilePosition.topLeft,),
+              TileWidget(position: TilePosition.topCenter,),
+              TileWidget(position: TilePosition.topRight,),
             ],
           ),
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              TileWidget(),
-              TileWidget(),
-              TileWidget(),
+              TileWidget(position: TilePosition.middleLeft,),
+              TileWidget(position: TilePosition.middleCenter,),
+              TileWidget(position: TilePosition.middleRight,),
             ],
           ),
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              TileWidget(),
-              TileWidget(),
-              TileWidget(),
+              TileWidget(position: TilePosition.bottomLeft,),
+              TileWidget(position: TilePosition.bottomCenter,),
+              TileWidget(position: TilePosition.bottomRight,),
             ],
           ),
         ],
