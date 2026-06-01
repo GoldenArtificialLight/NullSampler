@@ -8,6 +8,7 @@ environment:
   sdk: ^3.11.0
 
 dependencies:
+  file_picker: ^11.0.2
   flutter:
     sdk: flutter
   just_audio: ^0.10.5
