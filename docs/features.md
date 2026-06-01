@@ -28,12 +28,12 @@ Terminologia:
 
 > PRIORITÁRIO
 
-1. ❌ <a href="#adicionar-arquivo-de-áudio">Adicionar arquivo de áudio</a>
+1. ✅ <a href="#adicionar-arquivo-de-áudio">Adicionar arquivo de áudio</a>
 2. ❌ <a href="#gravar-áudio">Gravar áudio</a>
-3. ❌ <a href="#vincular-som-a-uma-telha">Vincular som a uma telha</a>
+3. ✅ <a href="#vincular-som-a-uma-telha">Vincular som a uma telha</a>
 4. ❌ <a href="#remover-som">Remover som</a>
-5. ❌ <a href="#substituir-som">Substituir som</a>
-6. ❌ <a href="#reproduzir-som">Reproduzir som</a>
+5. ✅ <a href="#substituir-som">Substituir som</a>
+6. ✅ <a href="#reproduzir-som">Reproduzir som</a>
 7. ❌ <a href="#salvar-grade-atual">Salvar grade atual</a>
 8. ❌ <a href="#carregar-grade-de-arquivo">Carregar grade de arquivo</a>
 
