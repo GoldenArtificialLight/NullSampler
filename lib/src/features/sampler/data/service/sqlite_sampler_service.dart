@@ -11,8 +11,7 @@ class SqliteSamplerService implements ISamplerService {
   Future<QueryResult<int>> saveSample(SampleModel sample) async {
     final db = await getDatabase();
     try {
-      int id = await db.insert("Sample", sample.toMap());
-
+      int id = await db.insert("sample", sample.toMap());
       return QueryResult(wasSuccesful: true, content: id);
     } catch (e) {
       return QueryResult(wasSuccesful: false, message: e.toString());
@@ -26,7 +25,7 @@ class SqliteSamplerService implements ISamplerService {
     final db = await getDatabase();
     try {
       var result = await db.query(
-        "Sample",
+        "sample",
         where: "idSample = ?",
         whereArgs: [id],
       );
@@ -40,25 +39,15 @@ class SqliteSamplerService implements ISamplerService {
       }
       var sample = result.first;
 
-      int idSample = int.parse(sample["id"].toString());
+      int idSample = int.parse(sample["idSample"].toString());
       String filename = sample["filename"].toString();
-
-      // não sei se é a única forma de fazer isso, mas eu vejo depois
-      String bytesString = sample["bytes"].toString();
-      List<String> bytesStringList = [];
-      for (int i = 0; i < bytesString.length; i++) {
-        bytesStringList.add(bytesString[i]);
-      }
-      List<int> bytesIntList = bytesStringList.cast<int>();
-
+      
       return QueryResult(
         wasSuccesful: true,
         content: SampleModel(
           id: idSample,
           filename: filename,
-          bytes: Uint8List.fromList(
-            bytesIntList,
-          ), // aquela bizarrice ali em cima é pra fazer isso
+          bytes: sample["bytes"] as Uint8List
         ),
       );
     } catch (e) {
@@ -73,7 +62,7 @@ class SqliteSamplerService implements ISamplerService {
     final db = await getDatabase();
     try {
       var results = await db.query(
-        "Sample",
+        "sample",
         columns: ["idSample", "filename"], // melhor não carregar os bytes aqui
       );
 
@@ -90,7 +79,7 @@ class SqliteSamplerService implements ISamplerService {
       for (var sample in results) {
         samples.add(
           SampleModel(
-            id: int.parse(sample["id"].toString()),
+            id: int.parse(sample["idSample"].toString()),
             filename: sample["filename"].toString(),
           ),
         );
@@ -109,7 +98,7 @@ class SqliteSamplerService implements ISamplerService {
     final db = await getDatabase();
     try {
       var result = await db.delete(
-        "Sample",
+        "sample",
         where: "idSample = ?",
         whereArgs: [id],
       );

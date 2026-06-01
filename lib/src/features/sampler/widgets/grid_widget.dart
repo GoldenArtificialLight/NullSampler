@@ -1,8 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:nullsampler/src/core/enums.dart';
+import 'package:nullsampler/src/features/sampler/viewmodel/sampler_view_model.dart';
 import 'package:nullsampler/src/features/sampler/widgets/tile_widget.dart';
+import 'package:provider/provider.dart';
 
-class GridWidget extends StatelessWidget {
+class GridWidget extends StatefulWidget {
+
+  GridWidget({super.key});
+
+  @override
+  State<GridWidget> createState() => _GridWidgetState();
+}
+
+class _GridWidgetState extends State<GridWidget> {
   final grid = <List<Widget>>[
     [
       TileWidget(
@@ -36,13 +46,32 @@ class GridWidget extends StatelessWidget {
       TileWidget(
         position: TilePosition.bottomRight,
       ),
-    ]
+    ],
   ];
 
-  GridWidget({super.key});
+  void showUiMessage(SamplerViewModel viewModel)
+  {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+
+      final message = viewModel.uiMessage;
+
+      if (message != null) {
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(message.message!)));
+        viewModel.clearMessage();
+      }
+    });
+    
+  }
 
   @override
   Widget build(BuildContext context) {
+    final viewModel = context.read<SamplerViewModel>();
+    
+    showUiMessage(viewModel);
+
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [

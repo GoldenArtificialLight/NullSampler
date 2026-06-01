@@ -12,8 +12,13 @@ class NullSampler extends StatelessWidget {
   Widget build(BuildContext context) {
     return MultiProvider(
       providers: [
-        Provider<SqliteSamplerService>(create: (_)=>SqliteSamplerService(),),
-        ChangeNotifierProvider(create: (context) => SamplerViewModel(context.read<SqliteSamplerService>()))
+        Provider<SqliteSamplerService>(
+          create: (_) => SqliteSamplerService(),
+        ),
+        ChangeNotifierProvider(
+          create: (context) =>
+              SamplerViewModel(context.read<SqliteSamplerService>()),
+        ),
       ],
       child: MaterialApp(
         debugShowCheckedModeBanner: false,

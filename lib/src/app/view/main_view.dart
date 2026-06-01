@@ -10,8 +10,8 @@ final temporarySequencerWidget = Container(
     width: 1080,
     child: Center(
       child: Text(
-          "Sequencer em construção... \nPressione as telhas enquanto isso!",
-          style: TextStyle(fontSize: 22),
+        "Sequencer em construção... \nPressione as telhas enquanto isso!",
+        style: TextStyle(fontSize: 22),
       ),
     ),
   ),
