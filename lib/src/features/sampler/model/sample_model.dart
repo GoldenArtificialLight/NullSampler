@@ -4,6 +4,7 @@ class SampleModel {
   int? id;
   String filename;
   Uint8List? bytes; // bytes brutos do arquivo
+  int pcmType = 0;
 
   SampleModel({this.id, required this.filename, this.bytes});
 

@@ -69,25 +69,29 @@ class _GridWidgetState extends State<GridWidget> {
   @override
   Widget build(BuildContext context) {
     final viewModel = context.read<SamplerViewModel>();
-    
+
     showUiMessage(viewModel);
 
-    return Column(
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: [
-        Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: grid[0],
-        ),
-        Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: grid[1],
-        ),
-        Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: grid[2],
-        ),
-      ],
+    return Consumer<SamplerViewModel>(
+    builder:(context, value, child) {
+          return Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: grid[0],
+              ),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: grid[1],
+              ),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: grid[2],
+              ),
+            ],
+          );
+        }
     );
   }
 }

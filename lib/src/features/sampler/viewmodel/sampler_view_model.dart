@@ -1,7 +1,6 @@
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_sound/flutter_sound.dart';
-import 'package:flutter_sound/public/flutter_sound_player.dart';
 import 'package:nullsampler/src/core/ui_message.dart';
 import 'package:nullsampler/src/features/sampler/data/service/i_sampler_service.dart';
 import 'package:nullsampler/src/features/sampler/model/sample_model.dart';
@@ -53,13 +52,15 @@ class SamplerViewModel extends ChangeNotifier {
     if(!result.wasSuccesful)
     {
       _uiMessage = UiMessage(result.message);
-      print(result.message);
       notifyListeners();
       return;
     }
     tile.sample.id = result.content!.id;
     tile.sample.filename = result.content!.filename;
     tile.sample.bytes = result.content!.bytes;
+    // achar um jeito de pegar o pcm automaticamente da lista de bytes
+    // var pcm = [result.content!.bytes!.elementAt(20), result.content!.bytes!.elementAt(21)];
+    // tile.sample.pcmType = Int16List.fromList(pcm);
     return;
   }
 
